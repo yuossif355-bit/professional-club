@@ -75,16 +75,67 @@ dd{min-width:0;overflow-wrap:anywhere}
 .toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;max-width:340px;background:var(--text);color:var(--bg);border-radius:12px;padding:10px 14px;text-align:center;font-weight:700;display:none}
 .toast.show{display:block}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
+
+/* ===== تحديث الشكل: نفس الألوان، بروح ملعب كرة اليد ===== */
+html{scroll-behavior:smooth;scroll-padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:30px 16px 34px}
+.court{position:absolute;z-index:-1;left:50%;bottom:0;width:min(760px,150vw);transform:translateX(-50%);fill:none;stroke:var(--or);pointer-events:none}
+.hero img{width:min(220px,56vw);border:4px solid var(--or)}
+h1{font-size:clamp(1.6rem,6.4vw,2.3rem)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:14px;font-weight:900;text-decoration:none;border:2px solid var(--or)}
+.btn.solid{background:var(--or);color:#111}
+.btn.line{color:var(--text);background:rgba(11,11,11,.7)}
+.btn.wa{background:var(--ok);border-color:var(--ok);color:#06260f}
+.card{scroll-margin-top:12px}
+.card h2{display:flex;align-items:center;gap:10px;color:var(--text);font-size:1.25rem;font-weight:900;margin-bottom:14px}
+.card h2::before{content:"";width:22px;height:11px;border:3px solid var(--or);border-bottom:0;border-radius:22px 22px 0 0;flex:none}
+.days{font-size:1.2rem;font-weight:900;color:var(--or-2);margin-bottom:12px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.group{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;min-width:0}
+.group span{display:block;color:var(--muted);font-weight:700}
+.group strong{display:block;font-size:1.6rem;font-weight:900;color:var(--or);line-height:1.5}
+.where{margin-top:12px;color:var(--muted)}
+.plan{margin-bottom:4px}
+.plan b{font-size:1.7rem}
+#cPhone{text-align:center!important}
+.share #cWa{background:var(--ok);border-color:var(--ok);color:#06260f}
+.share #cCall{background:var(--or);border-color:var(--or);color:#111}
+.share a,.share button{min-height:48px;display:flex;align-items:center;justify-content:center}
+.bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;background:rgba(11,11,11,.95);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .btn{flex:1}
+.toast{z-index:30;bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:701px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <svg class="court" viewBox="0 0 760 300" aria-hidden="true">
+    <path d="M140 300A200 200 0 0 1 340 100H420A200 200 0 0 1 620 300" stroke-width="3" opacity=".35"/>
+    <path d="M40 300A300 300 0 0 1 340 0H420A300 300 0 0 1 720 300" stroke-width="3" stroke-dasharray="16 14" opacity=".22"/>
+  </svg>
   <img src="img/logo.jpg" alt="شعار Professional Academy" width="300" height="300">
   <h1>أكاديمية بروفيشنال الإسماعيلية لكرة اليد</h1>
   <p class="tag">الوجهة الأولى للشباب والبنات في محافظة الإسماعيلية</p>
+  <div class="cta">
+    <a class="btn solid" href="#book">احجز مكانك</a>
+    <a class="btn line" href="#times">المواعيد</a>
+  </div>
 </header>
 
 <main class="wrap">
+  <section class="card" id="times" aria-labelledby="t">
+    <h2 id="t">مواعيد التمرين</h2>
+    <p class="days" id="cDays">السبت والاتنين والأربعاء</p>
+    <div class="groups" id="cGroups">
+      <div class="group"><span>الأولاد</span><strong>الساعة 6</strong></div>
+      <div class="group"><span>البنات</span><strong>الساعة 8</strong></div>
+    </div>
+    <p class="where">📍 <span id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</span></p>
+  </section>
+
   <section class="card" aria-labelledby="g">
     <h2 id="g">صور الأكاديمية</h2>
     <div class="slider" id="slider" role="region" aria-roledescription="معرض صور" aria-label="صور الأكاديمية" tabindex="0">
@@ -105,15 +156,23 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
   </section>
 
   <section class="card" aria-labelledby="d">
-    <h2 id="d">تفاصيل الأكاديمية</h2>
-    <dl>
-      <dt>الوصف</dt><dd id="cDesc">أكاديمية بروفيشنال الإسماعيلية لكرة اليد، بتقدم برامج تدريبية لتأسيس مهارات الناشئين والشباب بأسلوب احترافي.</dd>
-      <dt>العنوان</dt><dd id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</dd>
-      <dt>المواعيد</dt><dd id="cDays">السبت والاتنين والأربعاء</dd>
-      <dt>المجموعات</dt><dd id="cGroups">الأولاد: الساعة 6 &nbsp;·&nbsp; البنات: الساعة 8</dd>
-      <dt>الرياضة</dt><dd>كرة اليد</dd>
-    </dl>
+    <h2 id="d">عن الأكاديمية</h2>
+    <p id="cDesc">أكاديمية بروفيشنال الإسماعيلية لكرة اليد، بتقدم برامج تدريبية لتأسيس مهارات الناشئين والشباب بأسلوب احترافي.</p>
     <p class="note">انضم لينا واحجز مكانك، التدريب للشباب والبنات.</p>
+  </section>
+
+  <section class="card" id="book" aria-labelledby="b">
+    <h2 id="b">احجز مكانك</h2>
+    <p class="note" style="margin:0 0 10px">اختار من أنواع الاشتراكات</p>
+    <div class="plan"><span>شهري</span><b id="cPrice">250 ج.م</b></div>
+    <form id="form" novalidate>
+      <div class="f"><label for="who">اسم اللاعب</label><input id="who" autocomplete="name" maxlength="40"><span class="err" id="whoErr"></span></div>
+      <div class="f"><label for="grp">المجموعة</label>
+        <select id="grp"><option value="الأولاد (الساعة 6)">الأولاد - الساعة 6</option><option value="البنات (الساعة 8)">البنات - الساعة 8</option></select></div>
+      <div class="f"><label for="ph">رقم موبايل ولي الأمر أو اللاعب</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" style="text-align:start"><span class="err" id="phErr"></span></div>
+      <button class="book" type="submit">احجز عن طريق واتساب</button>
+      <p class="note">هيتفتح واتساب والرسالة جاهزة. الحجز بيتأكد لما الأكاديمية ترد عليك.</p>
+    </form>
   </section>
 
   <section class="card" aria-labelledby="c">
@@ -135,22 +194,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
     </div>
   </section>
 
-  <section class="card" aria-labelledby="b">
-    <h2 id="b">احجز مكانك</h2>
-    <p class="note" style="margin:0 0 10px">اختار من أنواع الاشتراكات</p>
-    <div class="plan"><span>شهري</span><b id="cPrice">250 ج.م</b></div>
-    <form id="form" novalidate>
-      <div class="f"><label for="who">اسم اللاعب</label><input id="who" autocomplete="name" maxlength="40"><span class="err" id="whoErr"></span></div>
-      <div class="f"><label for="grp">المجموعة</label>
-        <select id="grp"><option value="الأولاد (الساعة 6)">الأولاد - الساعة 6</option><option value="البنات (الساعة 8)">البنات - الساعة 8</option></select></div>
-      <div class="f"><label for="ph">رقم موبايل ولي الأمر أو اللاعب</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" style="text-align:start"><span class="err" id="phErr"></span></div>
-      <button class="book" type="submit">احجز عن طريق واتساب</button>
-      <p class="note">هيتفتح واتساب والرسالة جاهزة. الحجز بيتأكد لما الأكاديمية ترد عليك.</p>
-    </form>
-  </section>
-
   <footer>© <span id="y"></span> Professional Academy. كل الحقوق محفوظة.</footer>
 </main>
+<nav class="bar" aria-label="حجز سريع">
+  <a class="btn solid" href="#book">احجز مكانك</a>
+  <a class="btn wa" id="barWa" href="https://wa.me/201285705106" target="_blank" rel="noopener">واتساب</a>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -233,7 +282,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
   function apply(c){
     setText("cDesc",c.description);setText("cAddr",c.address);setText("cDays",c.days);
     if(c.groups&&c.groups.length){
-      setText("cGroups",c.groups.map(function(g){return g.name+": "+g.time}).join("  ·  "));
+      var box=$("cGroups");
+      while(box.firstChild)box.removeChild(box.firstChild);
+      c.groups.forEach(function(g){
+        var card=document.createElement("div");card.className="group";
+        var n=document.createElement("span");n.textContent=g.name;
+        var h=document.createElement("strong");h.textContent=g.time;
+        card.appendChild(n);card.appendChild(h);box.appendChild(card);
+      });
       var sel=$("grp");
       if(sel){
         while(sel.firstChild)sel.removeChild(sel.firstChild);
@@ -251,6 +307,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
       window.PA.whatsapp=intl;setText("cPhone",digits);
       if($("cCall"))$("cCall").href="tel:+"+intl;
       if($("cWa"))$("cWa").href="https://wa.me/"+intl;
+      $("barWa").href="https://wa.me/"+intl;
     }
     var g=(c.gallery||[]).filter(function(x){return x&&/^img\/gallery\/[\w.-]+$/.test(x.src)});
     var track=$("track");
