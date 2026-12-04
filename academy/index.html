@@ -26,251 +26,301 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsActivityLocation","name":"أكاديمية بروفيشنال الإسماعيلية لكرة اليد","sport":"Handball","sameAs":["https://www.facebook.com/share/1DG5ZbSksD/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","addressLocality":"الإسماعيلية","addressCountry":"EG","streetAddress":"فندق توليب الفرسان"}}
 </script>
 <style>
-:root{--bg:#0b0b0b;--panel:#161616;--panel-2:#1e1e1e;--line:#2c2c2c;--text:#f5f2ee;--muted:#a7a29b;--or:#ff7a00;--or-2:#ffb066;--ok:#25d366}
+/* layout: match-day poster. jump-shot hero, taped strip, scoreboard, split groups, film strip, season ticket */
+:root{--bg:#0b0b0b;--card:#161616;--line:#2c2c2c;--text:#f5f2ee;--muted:#aaa49c;--or:#ff7a00;--or2:#ffb066;--ink:#120a03;--wa:#25d366;
+--f:'Alexandria','Cairo',system-ui,Tahoma,sans-serif;--n:'Anton','Alexandria',Impact,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,sans-serif;line-height:1.7;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
-button,input{font:inherit;color:inherit}
-button,label{cursor:pointer}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding-inline:16px}
-.hero{text-align:center;padding:26px 16px 22px;background:radial-gradient(ellipse at 50% 0%,rgba(255,122,0,.28),transparent 65%);border-bottom:3px solid var(--or)}
-.hero img{width:min(300px,72vw);height:auto;border-radius:50%;box-shadow:0 0 44px rgba(255,122,0,.45)}
-h1{font-size:1.7rem;font-weight:900;margin:18px 0 4px;line-height:1.3;text-wrap:balance}
-.tag{color:var(--or-2);font-weight:700}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
-.card h2{font-size:1.15rem;margin-bottom:10px;color:var(--or)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
-dt{color:var(--muted);font-weight:700;white-space:nowrap}
-dd{min-width:0;overflow-wrap:anywhere}
-.pic{display:block;width:100%;height:auto;border-radius:14px;background:#000}
-.slider{position:relative;direction:rtl;overflow:hidden;border-radius:14px;background:#000;aspect-ratio:4/5;touch-action:pan-y;user-select:none}
-.track{display:flex;height:100%;transition:transform .35s ease}
-.slide{flex:0 0 100%;height:100%;margin:0}
-.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-user-drag:none}
-.nav{direction:ltr;position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
-.nav:hover{background:var(--or);color:#111}
-.nav.next{left:10px}
-.nav.prev{right:10px}
-.count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
-.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line)}
-.dots button[aria-current="true"]{background:var(--or)}
-@media (prefers-reduced-motion:reduce){.track{transition:none}}
-.share{display:flex;gap:10px;flex-wrap:wrap}
-.share a,.share button{flex:1 1 120px;text-align:center;text-decoration:none;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:700;color:var(--text)}
-.plan{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel-2);border:2px solid var(--or);border-radius:14px;padding:14px 16px}
-.plan b{font-size:1.25rem;color:var(--or-2);font-variant-numeric:tabular-nums}
-.f{display:flex;flex-direction:column;gap:5px;margin-top:12px}
-.f label{font-weight:700;font-size:.92rem}
-.f input,.f select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0;width:100%;font:inherit;color:inherit}
-.f input:focus,.f select:focus{outline:none;border-color:var(--or)}
-.err{color:#ff7b72;font-size:.82rem;min-height:1.1em}
-.book{width:100%;margin-top:16px;background:var(--or);color:#111;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:1.1rem}
-.note{color:var(--muted);font-size:.85rem;margin-top:8px}
-.toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;max-width:340px;background:var(--text);color:var(--bg);border-radius:12px;padding:10px 14px;text-align:center;font-weight:700;display:none}
-.toast.show{display:block}
-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
+html{scroll-behavior:smooth}
+img{max-width:100%}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:400 15px/1.8 var(--f);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.page{direction:rtl;overflow:hidden}
+.w{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--n);font-weight:400;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;font:800 15px var(--f);cursor:pointer;background:var(--or);color:var(--ink);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn.alt{background:var(--text)}.btn.wa{background:var(--wa)}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+
+nav{position:absolute;inset:0 0 auto;z-index:5}
+nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.brand img{width:52px;height:52px;border-radius:50%;border:2px solid var(--or)}
+.brand b{font:400 17px/1.1 var(--n);letter-spacing:1px}.brand b i{display:block;font-style:normal;color:var(--or);font-size:12px;letter-spacing:4px}
+nav .btn{min-height:42px;padding:8px 22px;font-size:13px}
+
+.hero{position:relative;padding-block:110px 70px;isolation:isolate}
+.ghost{position:absolute;top:84px;left:50%;transform:translateX(-50%);font:400 clamp(90px,23vw,300px)/1 var(--n);color:transparent;-webkit-text-stroke:1.5px rgba(255,122,0,.28);white-space:nowrap;z-index:-1;direction:ltr}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .w>*{min-width:0}
+.kick{display:inline-block;background:var(--bg);border:1px solid var(--or);color:var(--or2);padding:3px 14px;font-weight:600;font-size:13px}
+h1{font-weight:900;font-size:clamp(46px,8.4vw,96px);line-height:1.22;margin:18px 0}
+h1 span{display:block;width:fit-content}
+h1 .fill{background:var(--or);color:var(--ink);padding:0 18px;transform:skewX(8deg) rotate(-2deg);margin-block:6px}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--text)}
+.lead{color:var(--muted);max-width:44ch;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.shot{position:relative;max-width:440px;width:100%;justify-self:center}
+.shot::before{content:"";position:absolute;inset:26px -18px -18px 26px;background:var(--or);clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%)}
+.shot img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%)}
+.price{position:absolute;bottom:-34px;right:-6px;width:128px;height:128px;border-radius:50%;background:var(--bg);border:3px dashed var(--or);display:grid;place-content:center;text-align:center;line-height:1.25;transform:rotate(-10deg)}
+.price .num{font-size:44px;color:var(--or)}.price small{font-size:11px;font-weight:600}
+
+.tapes{position:relative;height:130px;margin-block:10px}
+.tape{position:absolute;left:-5%;width:110%;top:38px;overflow:hidden;direction:ltr;background:var(--or);color:var(--ink);transform:rotate(-3deg);padding:8px 0}
+.tape.b{background:var(--text);transform:rotate(2.4deg)}
+.tape div{display:flex;width:max-content;animation:run 26s linear infinite;font-weight:900;font-size:19px;white-space:nowrap}
+.tape.b div{animation-direction:reverse}
+.tape span{padding:0 22px;direction:rtl}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section.s{padding-block:58px}
+h2{font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.35;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--or)}
+.sub{color:var(--muted);margin-bottom:30px}
+
+.board{border:2px solid var(--line);background:#000;position:relative}
+.days{display:grid;grid-template-columns:repeat(3,1fr)}
+.day{text-align:center;padding:24px 6px;border-inline-start:1px solid var(--line)}
+.day:first-child{border:0}
+.day b{display:block;font-weight:900;font-size:clamp(20px,4.5vw,42px)}
+.day i{display:block;font:400 13px var(--n);font-style:normal;color:var(--or);letter-spacing:3px}
+.times{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--or)}
+.team{border:0;background:transparent;color:var(--text);font-family:var(--f);cursor:pointer;padding:26px 12px 30px;text-align:center;transition:background .2s,color .2s}
+.team+.team{border-inline-start:1px solid var(--line)}
+.team .num{display:block;font-size:clamp(76px,17vw,170px);line-height:1.05;color:var(--or)}
+.team b{display:block;font-size:20px;font-weight:900}.team small{font-size:12.5px;opacity:.75}
+.team:hover{background:var(--card)}
+.team[aria-pressed=true]{background:var(--or);color:var(--ink)}.team[aria-pressed=true] .num{color:var(--ink)}
+
+.film{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(18px,calc((100% - 1044px)/2)) 30px;scrollbar-width:none}
+.film figure{flex:0 0 min(76vw,330px);scroll-snap-align:center;position:relative;min-width:0}
+.film figure:nth-child(even){transform:translateY(22px)}
+.film img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.film figcaption{position:absolute;bottom:14px;right:0;background:var(--bg);padding:6px 14px 6px 18px;font-weight:800;font-size:13px;border-inline-start:4px solid var(--or)}
+.arrows{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.arrows button{width:52px;height:52px;border:2px solid var(--or);background:transparent;color:var(--or);font-size:24px;cursor:pointer}
+.arrows button:hover{background:var(--or);color:var(--ink)}
+
+.place{position:relative;min-height:520px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,11,11,.05) 30%,#0b0b0b 96%),url(img/gallery/photo-8.jpg) center 68%/cover}
+.place .w{width:100%;padding-block:40px}
+.place h2{margin:0}.place p{font-weight:600}
+
+.arc{position:relative}
+.arc svg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,170%);z-index:-1;opacity:.35}
+.arc{isolation:isolate}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.book>*{min-width:0}
+form{display:grid;gap:6px}
+label{font-weight:800;font-size:13px;margin-top:10px}
+input,select{width:100%;min-height:54px;padding:12px 16px;background:var(--card);color:var(--text);border:0;border-bottom:3px solid var(--line);font:600 15px var(--f)}
+input:focus,select:focus{border-color:var(--or);outline:none}
+.err{color:#ff8a7a;font-size:12.5px;min-height:1.4em}
+.ticket{background:var(--or);color:var(--ink);position:relative;transform:rotate(-2deg)}
+.ticket .top{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px dashed var(--ink)}
+.ticket .top img{width:76px;height:76px;border-radius:50%}
+.ticket .top b{font:400 28px/1.15 var(--n);direction:ltr;text-align:left}
+.ticket .body{padding:22px;display:grid;gap:14px}
+.ticket small{display:block;font-size:11.5px;font-weight:600;opacity:.75}
+.ticket strong{font-size:20px;font-weight:900;overflow-wrap:anywhere}
+.ticket .tot{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.ticket .tot .num{font-size:62px;line-height:1}
+.bars{height:36px;margin:0 22px;padding-bottom:0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px)}
+.ticket .pad{height:20px}
+.hint{color:var(--muted);font-size:12.5px;margin-top:8px}
+
+.call{background:var(--or);color:var(--ink);text-align:center}
+.call .w{padding-block:54px}
+.call .tel{display:block;font-size:clamp(46px,12vw,130px);line-height:1.2;user-select:all}
+.call .cta{justify-content:center;margin-top:16px}
+.call .btn{background:var(--ink);color:var(--text)}
+footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:13px}
+.goal{height:12px;background:repeating-linear-gradient(90deg,var(--or) 0 44px,var(--text) 44px 88px)}
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:9;display:none;gap:8px;background:rgba(11,11,11,.95);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));direction:rtl}
+.dock .btn{flex:1;min-height:48px}
+@media(max-width:760px){.hero .w,.book{grid-template-columns:1fr}.shot{width:calc(100% - 26px);margin-top:14px}.dock{display:flex}.arrows{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tape div{animation:none}.btn{transition:none}}
+.share{background:var(--card)}.share .w{padding-block:34px;text-align:center}.share .cta{justify-content:center;margin-top:12px}
+.days{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.times{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 </style>
 </head>
 <body>
+<div class="page">
+<nav><div class="w">
+  <div class="brand"><img src="img/logo.jpg" alt="شعار الأكاديمية"><b>PROFESSIONAL<i>ACADEMY</i></b></div>
+  <a class="btn" href="#book">احجز</a>
+</div></nav>
+
 <header class="hero">
-  <img src="img/logo.jpg" alt="شعار Professional Academy" width="300" height="300">
-  <h1>أكاديمية بروفيشنال الإسماعيلية لكرة اليد</h1>
-  <p class="tag">الوجهة الأولى للشباب والبنات في محافظة الإسماعيلية</p>
+  <div class="ghost" aria-hidden="true">HANDBALL</div>
+  <div class="w">
+    <div>
+      <span class="kick">أكاديمية كرة اليد بالإسماعيلية</span>
+      <h1><span>نُط.</span><span class="fill">سدّد.</span><span class="out">احترف.</span></h1>
+      <p class="lead" id="cDesc">أكاديمية بروفيشنال بتأسس مهارات الناشئين والشباب، أولاد وبنات، بأسلوب احترافي في فندق توليب الفرسان.</p>
+      <div class="cta"><a class="btn" href="#book">احجز مكانك</a><a class="btn alt" href="#times">شوف المواعيد</a></div>
+    </div>
+    <div class="shot">
+      <img src="img/gallery/photo-2.jpg" alt="لاعب بيقفز ويسدد في تمرين ليلي">
+      <div class="price"><span class="num js-price">250</span><small>جنيه في الشهر</small></div>
+    </div>
+  </div>
 </header>
 
-<main class="wrap">
-  <section class="card" aria-labelledby="g">
-    <h2 id="g">صور الأكاديمية</h2>
-    <div class="slider" id="slider" role="region" aria-roledescription="معرض صور" aria-label="صور الأكاديمية" tabindex="0">
-      <div class="track" id="track">
-        <figure class="slide"><img src="img/gallery/photo-1.jpg" alt="مدرب أكاديمية بروفيشنال بتيشيرت الأكاديمية الأحمر بيشرح للاعبين في الملعب" width="1080" height="1440" fetchpriority="high"></figure>
-        <figure class="slide"><img src="img/gallery/photo-2.jpg" alt="لاعب بيقفز ويسدد في تمرين كرة يد ليلي" width="1113" height="1600" loading="lazy"></figure>
-        <figure class="slide"><img src="img/gallery/photo-3.jpg" alt="لاعبين الأكاديمية واقفين صفين وبيصفقوا للمدرب" width="900" height="1600" loading="lazy"></figure>
-        <figure class="slide"><img src="img/gallery/photo-4.jpg" alt="المدرب بيتكلم مع مجموعة من اللاعبين أثناء التدريب" width="1080" height="1080" loading="lazy"></figure>
-        <figure class="slide"><img src="img/gallery/photo-5.jpg" alt="المدرب ماسك كورة اليد وقدامه الجول" width="1080" height="1440" loading="lazy"></figure>
-        <figure class="slide"><img src="img/gallery/photo-7.jpg" alt="مدرب بيدرّب الأطفال الصغيرين في الأكاديمية" width="720" height="1280" loading="lazy"></figure>
-        <figure class="slide"><img src="img/gallery/photo-8.jpg" alt="ملعب الأكاديمية وقت الغروب بسماء وردية وفندق توليب الفرسان في الخلفية" width="1200" height="1600" loading="lazy"></figure>
+<div class="tapes" aria-hidden="true">
+  <div class="tape b"><div id="t2"></div></div>
+  <div class="tape"><div id="t1"></div></div>
+</div>
+
+<section class="s w" id="times">
+  <h2>جدول <em>التمرين</em></h2>
+  <p class="sub">دوس على مجموعتك وهتتسجل في الحجز.</p>
+  <div class="board">
+    <div class="days" id="days">
+      <div class="day"><b>السبت</b><i>SAT</i></div><div class="day"><b>الاتنين</b><i>MON</i></div><div class="day"><b>الأربعاء</b><i>WED</i></div>
+    </div>
+    <div class="times" id="teams">
+      <button class="team" type="button" data-g="الأولاد" aria-pressed="true"><span class="num">6</span><b>الأولاد</b><small>الساعة 6</small></button>
+      <button class="team" type="button" data-g="البنات" aria-pressed="false"><span class="num">8</span><b>البنات</b><small>الساعة 8</small></button>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="photos">
+  <div class="w"><h2>من <em>أرض الملعب</em></h2></div>
+  <div class="film" id="film">
+    <figure><img src="img/gallery/photo-5.jpg" alt="المدرب ماسك الكورة قدام الجول"><figcaption>قدام الجول</figcaption></figure>
+    <figure><img src="img/gallery/photo-3.jpg" alt="اللاعبين صفين بيصفقوا"><figcaption>روح الفريق</figcaption></figure>
+    <figure><img src="img/gallery/photo-1.jpg" alt="المدرب بيشرح في الملعب"><figcaption>الشرح</figcaption></figure>
+    <figure><img src="img/gallery/photo-7.jpg" alt="المدرب مع الأطفال"><figcaption>الصغيرين</figcaption></figure>
+    <figure><img src="img/gallery/photo-4.jpg" alt="المدرب بيتكلم مع مجموعة لاعبين"><figcaption>قبل التمرين</figcaption></figure>
+    <figure><img src="img/gallery/photo-2.jpg" alt="تسديدة بالقفز"><figcaption>تمرين الليل</figcaption></figure>
+  </div>
+  <div class="w arrows"><button type="button" id="pv" aria-label="الصورة السابقة">→</button><button type="button" id="nx" aria-label="الصورة التالية">←</button></div>
+</section>
+
+<div class="place"><div class="w"><h2>ملعبنا في <em style="font-style:normal;color:var(--or)">توليب الفرسان</em></h2><p id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</p></div></div>
+
+<section class="s arc" id="book">
+  <svg viewBox="0 0 1000 520" fill="none" aria-hidden="true"><path d="M60 0A380 380 0 0 0 440 380H560A380 380 0 0 0 940 0" stroke="#ff7a00" stroke-width="4"/><path d="M-70 0A510 510 0 0 0 440 510H560A510 510 0 0 0 1070 0" stroke="#ff7a00" stroke-width="4" stroke-dasharray="22 18"/></svg>
+  <div class="w">
+    <h2>اقطع <em>تذكرتك</em></h2>
+    <p class="sub">اكتب بياناتك وشوف كارنيه الحجز بيتملي قدامك.</p>
+    <div class="book">
+      <form id="form" novalidate>
+        <label for="name">اسم اللاعب</label><input id="name" autocomplete="name" placeholder="الاسم بالكامل"><div class="err" id="en" role="alert"></div>
+        <label for="group">المجموعة</label><select id="group"><option value="الأولاد">الأولاد - الساعة 6</option><option value="البنات">البنات - الساعة 8</option></select>
+        <label for="phone">موبايل ولي الأمر أو اللاعب</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" id="ep" role="alert"></div>
+        <button class="btn wa" type="submit">ابعت الحجز على واتساب</button>
+        <p class="hint">هيتفتح واتساب والرسالة جاهزة. الحجز بيتأكد لما الأكاديمية ترد عليك.</p>
+      </form>
+      <div class="ticket" aria-live="polite">
+        <div class="top"><b>PROFESSIONAL<br>ACADEMY</b><img src="img/logo.jpg" alt=""></div>
+        <div class="body">
+          <div><small>اللاعب</small><strong id="kn">اسمك هنا</strong></div>
+          <div><small>المجموعة</small><strong id="kg">الأولاد - الساعة 6</strong></div>
+          <div><small>الأيام</small><strong id="kd">السبت · الاتنين · الأربعاء</strong></div>
+          <div class="tot"><div><small>اشتراك شهري</small><strong>جنيه مصري</strong></div><span class="num js-price">250</span></div>
+        </div>
+        <div class="bars"></div><div class="pad"></div>
       </div>
-      <span class="count" id="count" aria-hidden="true">1 / 7</span>
-      <button type="button" class="nav prev" id="prev" aria-label="الصورة السابقة">&rsaquo;</button>
-      <button type="button" class="nav next" id="next" aria-label="الصورة التالية">&lsaquo;</button>
     </div>
-    <div class="dots" id="dots"></div>
-  </section>
+  </div>
+</section>
 
-  <section class="card" aria-labelledby="d">
-    <h2 id="d">تفاصيل الأكاديمية</h2>
-    <dl>
-      <dt>الوصف</dt><dd id="cDesc">أكاديمية بروفيشنال الإسماعيلية لكرة اليد، بتقدم برامج تدريبية لتأسيس مهارات الناشئين والشباب بأسلوب احترافي.</dd>
-      <dt>العنوان</dt><dd id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</dd>
-      <dt>المواعيد</dt><dd id="cDays">السبت والاتنين والأربعاء</dd>
-      <dt>المجموعات</dt><dd id="cGroups">الأولاد: الساعة 6 &nbsp;·&nbsp; البنات: الساعة 8</dd>
-      <dt>الرياضة</dt><dd>كرة اليد</dd>
-    </dl>
-    <p class="note">انضم لينا واحجز مكانك، التدريب للشباب والبنات.</p>
-  </section>
-
-  <section class="card" aria-labelledby="c">
-    <h2 id="c">التواصل والاستقبال</h2>
-    <p id="cPhone" style="margin-bottom:10px;direction:ltr;text-align:start;font-size:1.3rem;font-weight:900;letter-spacing:.04em" dir="ltr">01285705106</p>
-    <div class="share">
-      <a id="cCall" href="tel:+201285705106">اتصل بينا</a>
-      <a id="cWa" href="https://wa.me/201285705106" target="_blank" rel="noopener">واتساب</a>
-      <a href="https://www.facebook.com/share/1DG5ZbSksD/?mibextid=wwXIfr" target="_blank" rel="noopener">فيسبوك</a>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="s">
-    <h2 id="s">شارك الأكاديمية</h2>
-    <div class="share">
-      <a id="fb" href="#" target="_blank" rel="noopener">فيسبوك</a>
-      <a id="wa" href="#" target="_blank" rel="noopener">واتساب</a>
-      <button type="button" id="copy">نسخ الرابط</button>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="b">
-    <h2 id="b">احجز مكانك</h2>
-    <p class="note" style="margin:0 0 10px">اختار من أنواع الاشتراكات</p>
-    <div class="plan"><span>شهري</span><b id="cPrice">250 ج.م</b></div>
-    <form id="form" novalidate>
-      <div class="f"><label for="who">اسم اللاعب</label><input id="who" autocomplete="name" maxlength="40"><span class="err" id="whoErr"></span></div>
-      <div class="f"><label for="grp">المجموعة</label>
-        <select id="grp"><option value="الأولاد (الساعة 6)">الأولاد - الساعة 6</option><option value="البنات (الساعة 8)">البنات - الساعة 8</option></select></div>
-      <div class="f"><label for="ph">رقم موبايل ولي الأمر أو اللاعب</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" style="text-align:start"><span class="err" id="phErr"></span></div>
-      <button class="book" type="submit">احجز عن طريق واتساب</button>
-      <p class="note">هيتفتح واتساب والرسالة جاهزة. الحجز بيتأكد لما الأكاديمية ترد عليك.</p>
-    </form>
-  </section>
-
-  <footer>© <span id="y"></span> Professional Academy. كل الحقوق محفوظة.</footer>
-</main>
-<div class="toast" id="toast" role="status"></div>
+<div class="call"><div class="w">
+  <h2>كلمنا دلوقتي</h2>
+  <span class="num tel" id="tel">01285705106</span>
+  <div class="cta">
+    <a class="btn js-call" href="tel:+201285705106">اتصال</a>
+    <button class="btn" type="button" id="copy">نسخ الرقم</button>
+    <a class="btn" data-wa href="https://wa.me/201285705106" target="_blank" rel="noopener">واتساب</a>
+    <a class="btn" href="https://www.facebook.com/share/1DG5ZbSksD/?mibextid=wwXIfr" target="_blank" rel="noopener">فيسبوك</a>
+  </div>
+</div></div>
+<div class="share"><div class="w"><b>شارك الأكاديمية مع صحابك</b><div class="cta"><a class="btn" id="fb" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">واتساب</a><button class="btn alt" type="button" id="share">نسخ الرابط</button></div></div></div>
+<div class="goal"></div>
+<footer class="w">© Professional Academy. كل الحقوق محفوظة.</footer>
+</div>
+<div class="dock"><a class="btn" href="#book">احجز الآن</a><a class="btn wa" data-wa href="https://wa.me/201285705106" target="_blank" rel="noopener">واتساب</a></div>
 
 <script>
 (function(){
-  /* رقم واتساب الأكاديمية لاستقبال الحجوزات (بكود مصر 20 وبدون +). عدّله هنا بس. */
-  var WHATSAPP = "201285705106";
-  /* القيم دي بتتحدّث من ملف content.json (اللي بتعدّله من غرفة المدرب). */
-  window.PA = {whatsapp: WHATSAPP, price: 250};
-  var $=function(s){return document.querySelector(s)};
-  $("#y").textContent=new Date().getFullYear();
-  var url=location.href.split("#")[0], t=encodeURIComponent("أكاديمية بروفيشنال الإسماعيلية لكرة اليد");
-  $("#fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
-  $("#wa").href="https://wa.me/?text="+t+"%20"+encodeURIComponent(url);
-  function toast(m){var e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("show")},2200)}
-  $("#copy").addEventListener("click",function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){toast("تم نسخ الرابط بنجاح!")},function(){toast(url)});else toast(url);
-  });
-  $("#form").addEventListener("submit",function(e){
-    e.preventDefault();
-    var who=$("#who").value.trim(), ph=$("#ph").value.replace(/[\s-]/g,""), ok=true;
-    $("#whoErr").textContent=who?"":"اكتب اسم اللاعب."; if(!who)ok=false;
-    if(!/^01[0125]\d{8}$/.test(ph)){$("#phErr").textContent="اكتب رقم موبايل مصري صحيح، زي 01012345678.";ok=false}else $("#phErr").textContent="";
-    if(!ok)return;
-    var msg="طلب حجز في أكاديمية بروفيشنال الإسماعيلية لكرة اليد\nاسم اللاعب: "+who+"\nالمجموعة: "+$("#grp").value+"\nالاشتراك: شهري - "+window.PA.price+" ج.م\nرقم التواصل: "+ph;
-    location.href="https://wa.me/"+window.PA.whatsapp+"?text="+encodeURIComponent(msg);
-  });
-})();
-</script>
+var $=function(i){return document.getElementById(i)};
+function fill(id,w){var h='';for(var i=0;i<8;i++)w.forEach(function(x){h+='<span>'+x+'</span><span>●</span>'});$(id).innerHTML=h}
+var PA={whatsapp:'201285705106',phone:'01285705106',price:250,days:'السبت والاتنين والأربعاء'};
+function tapes(){fill('t1',['بروفيشنال أكاديمي','كرة اليد','الإسماعيلية']);fill('t2',['أولاد وبنات',PA.days,PA.price+' جنيه شهرياً'].map(esc))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+tapes();
+var teams=[].slice.call(document.querySelectorAll('.team')),g=$('group');
+function pick(v){g.value=v;teams.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===v)});$('kg').textContent=g.options[g.selectedIndex].text}
+teams.forEach(function(b){b.onclick=function(){pick(b.dataset.g)}});
+g.onchange=function(){pick(g.value)};
+$('name').oninput=function(){$('kn').textContent=this.value.trim()||'اسمك هنا'};
+$('form').onsubmit=function(e){
+ e.preventDefault();
+ var n=$('name').value.trim(),p=$('phone').value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,'');
+ $('en').textContent=n.length<3?'اكتب اسم اللاعب':'';
+ $('ep').textContent=/^01[0125]\d{8}$/.test(p)?'':'اكتب رقم موبايل مصري صحيح (11 رقم)';
+ if($('en').textContent||$('ep').textContent)return;
+ var m='مرحباً، عايز أحجز في أكاديمية بروفيشنال\nالاسم: '+n+'\nالمجموعة: '+g.options[g.selectedIndex].text+'\nالاشتراك: شهري '+PA.price+' ج.م\nرقم الموبايل: '+p;
+ location.href='https://wa.me/'+PA.whatsapp+'?text='+encodeURIComponent(m);
+};
+$('copy').onclick=function(){var b=this;function sel(){var r=document.createRange();r.selectNodeContents($('tel'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='الرقم متحدد، انسخه'}
+ try{navigator.clipboard.writeText(PA.phone).then(function(){b.textContent='اتنسخ ✓'},sel)}catch(e){sel()}};
+function step(d){var f=$('film'),w=(f.firstElementChild?f.firstElementChild.offsetWidth:300)+14;f.scrollBy({left:d*w,behavior:'smooth'})}
+$('nx').onclick=function(){step(-1)};$('pv').onclick=function(){step(1)};
 
-<script>
-/* سلايدر الصور: السهم الشمال = الصورة اللي بعدها، السهم اليمين = الصورة اللي قبلها (الصفحة عربي RTL). بيلف من الأول للآخر. */
-(function(){
-  var slider=document.getElementById("slider"),track=document.getElementById("track"),
-      n=track.children.length,i=0,count=document.getElementById("count"),
-      dots=document.getElementById("dots"),btns=[],
-      prevB=document.getElementById("prev"),nextB=document.getElementById("next");
-  function warm(j){var f=track.children[(j+n)%n];if(f)f.querySelector("img").loading="eager"}
-  function go(j){
-    i=(j+n)%n;
-    track.style.transform="translateX("+(i*100)+"%)";
-    count.textContent=(i+1)+" / "+n;
-    btns.forEach(function(b,k){b.setAttribute("aria-current",k===i?"true":"false")});
-    warm(i-1);warm(i);warm(i+1);
-  }
-  /* بيتنادى أول مرة، وبعدين تاني لما الصور تتحدّث من content.json */
-  function rebuild(){
-    n=track.children.length;btns=[];
-    while(dots.firstChild)dots.removeChild(dots.firstChild);
-    for(var k=0;k<n;k++){(function(k){
-      var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","الصورة "+(k+1));
-      b.addEventListener("click",function(){go(k)});dots.appendChild(b);btns.push(b);
-    })(k)}
-    prevB.style.display=nextB.style.display=n<2?"none":"";
-    dots.style.display=n<2?"none":"";
-    go(0);
-  }
-  nextB.addEventListener("click",function(){go(i+1)});
-  prevB.addEventListener("click",function(){go(i-1)});
-  slider.addEventListener("keydown",function(e){
-    if(e.key==="ArrowLeft"){e.preventDefault();go(i+1)}
-    else if(e.key==="ArrowRight"){e.preventDefault();go(i-1)}
-  });
-  var x0=null;
-  slider.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
-  slider.addEventListener("touchend",function(e){
-    if(x0===null)return;
-    var dx=e.changedTouches[0].clientX-x0;x0=null;
-    if(Math.abs(dx)>40)go(dx>0?i+1:i-1);
-  });
-  window.PAslider={rebuild:rebuild};
-  rebuild();
-})();
-</script>
+var url=location.href.split('#')[0].split('?')[0],title='أكاديمية بروفيشنال الإسماعيلية لكرة اليد';
+$('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+$('wa').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
+$('share').onclick=function(){var b=this;function no(){b.textContent=url}
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){b.textContent='اتنسخ ✓'},no);else no()};
 
-<script>
-/* بيقرا نصوص وصور الموقع من content.json (بيتعدّل من غرفة المدرب). لو الملف مجاش، بيفضل المحتوى الأصلي اللي في الصفحة. */
-(function(){
-  var $=function(id){return document.getElementById(id)};
-  function setText(id,t){var e=$(id);if(e&&typeof t==="string"&&t)e.textContent=t}
-  function apply(c){
-    setText("cDesc",c.description);setText("cAddr",c.address);setText("cDays",c.days);
-    if(c.groups&&c.groups.length){
-      setText("cGroups",c.groups.map(function(g){return g.name+": "+g.time}).join("  ·  "));
-      var sel=$("grp");
-      if(sel){
-        while(sel.firstChild)sel.removeChild(sel.firstChild);
-        c.groups.forEach(function(g){
-          var o=document.createElement("option");
-          o.value=g.name+" ("+g.time+")";o.textContent=g.name+" - "+g.time;sel.appendChild(o);
-        });
-      }
-    }
-    var price=parseInt(c.price,10);
-    if(price>0){window.PA.price=price;setText("cPrice",price+" ج.م")}
-    var digits=String(c.phone||"").replace(/\D/g,"");
-    if(digits.length>=10){
-      var intl="20"+digits.replace(/^0/,"");
-      window.PA.whatsapp=intl;setText("cPhone",digits);
-      if($("cCall"))$("cCall").href="tel:+"+intl;
-      if($("cWa"))$("cWa").href="https://wa.me/"+intl;
-    }
-    var g=(c.gallery||[]).filter(function(x){return x&&/^img\/gallery\/[\w.-]+$/.test(x.src)});
-    var track=$("track");
-    if(g.length&&track&&window.PAslider){
-      while(track.firstChild)track.removeChild(track.firstChild);
-      g.forEach(function(x,k){
-        var f=document.createElement("figure");f.className="slide";
-        var im=document.createElement("img");
-        im.src=x.src;im.alt=x.alt||"";
-        if(x.w&&x.h){im.width=x.w;im.height=x.h}
-        if(k>0)im.loading="lazy";
-        f.appendChild(im);track.appendChild(f);
-      });
-      window.PAslider.rebuild();
-    }
-  }
-  if(window.fetch)fetch("content.json",{cache:"no-cache"})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(c){if(c)apply(c)})
-    .catch(function(){});
+/* المحتوى بيتقرا من content.json (بيتعدّل من غرفة المدرب). لو الملف مجاش بيفضل المحتوى اللي في الصفحة. */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function apply(c){
+ if(c.description)$('cDesc').textContent=c.description;
+ if(c.address)$('cAddr').textContent=c.address;
+ if(c.days){
+  PA.days=c.days;$('kd').textContent=c.days;
+  var en={'السبت':'SAT','الأحد':'SUN','الحد':'SUN','الاثنين':'MON','الإثنين':'MON','الاتنين':'MON','الثلاثاء':'TUE','التلات':'TUE','الأربعاء':'WED','الاربعاء':'WED','الخميس':'THU','الجمعة':'FRI'};
+  $('days').textContent='';
+  c.days.split(/\s*[،,·\-]\s*|\s+و\s*(?=ال)/).filter(Boolean).forEach(function(d){var x=el('div','day');x.appendChild(el('b','',d));x.appendChild(el('i','',en[d]||''));$('days').appendChild(x)});
+ }
+ if(c.groups&&c.groups.length){
+  $('teams').textContent='';g.textContent='';
+  teams=c.groups.map(function(q){
+   var b=el('button','team');b.type='button';b.dataset.g=q.name;
+   var n=String(q.time).match(/[0-9٠-٩]+(:[0-9٠-٩]+)?/);
+   if(n)b.appendChild(el('span','num',n[0]));
+   b.appendChild(el('b','',q.name));b.appendChild(el('small','',q.time));
+   b.onclick=function(){pick(q.name)};$('teams').appendChild(b);
+   var o=el('option','',q.name+' - '+q.time);o.value=q.name;g.appendChild(o);return b;
+  });
+  pick(c.groups[0].name);
+ }
+ var price=parseInt(c.price,10);
+ if(price>0){PA.price=price;[].forEach.call(document.querySelectorAll('.js-price'),function(e){e.textContent=price})}
+ var d=String(c.phone||'').replace(/\D/g,'');
+ if(d.length>=10){PA.phone=d;PA.whatsapp='20'+d.replace(/^0/,'');$('tel').textContent=d;
+  [].forEach.call(document.querySelectorAll('.js-call'),function(e){e.href='tel:+'+PA.whatsapp});
+  [].forEach.call(document.querySelectorAll('[data-wa]'),function(e){e.href='https://wa.me/'+PA.whatsapp})}
+ var pics=(c.gallery||[]).filter(function(x){return x&&/^img\/gallery\/[\w.-]+$/.test(x.src)});
+ if(pics.length){
+  var known={};[].forEach.call($('film').children,function(f){known[f.querySelector('img').getAttribute('src')]=f.querySelector('figcaption').textContent});
+  $('film').textContent='';
+  pics.forEach(function(x){var f=el('figure'),i=el('img');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';f.appendChild(i);
+   if(known[x.src])f.appendChild(el('figcaption','',known[x.src]));$('film').appendChild(f)});
+ }
+ tapes();
+}
+if(window.fetch)fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(c)apply(c)}).catch(function(){});
 })();
 </script>
 
