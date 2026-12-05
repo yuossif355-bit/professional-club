@@ -107,6 +107,9 @@ h2 em{font-style:normal;color:var(--or)}
 .arrows button{width:52px;height:52px;border:2px solid var(--or);background:transparent;color:var(--or);font-size:24px;cursor:pointer}
 .arrows button:hover{background:var(--or);color:var(--ink)}
 
+.clip{display:flex;justify-content:center}
+.clip video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border:2px solid var(--line);clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+
 .place{position:relative;min-height:520px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,11,11,.05) 30%,#0b0b0b 96%),url(img/gallery/photo-8.jpg) center 68%/cover}
 .place .w{width:100%;padding-block:40px}
 .place h2{margin:0}.place p{font-weight:600}
@@ -202,6 +205,15 @@ footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:1
     <figure><img src="img/gallery/photo-2.jpg" alt="تسديدة بالقفز"><figcaption>تمرين الليل</figcaption></figure>
   </div>
   <div class="w arrows"><button type="button" id="pv" aria-label="الصورة السابقة">→</button><button type="button" id="nx" aria-label="الصورة التالية">←</button></div>
+</section>
+
+<section class="s w" id="video">
+  <h2>شوف <em>التمرين</em></h2>
+  <div class="clip">
+    <video controls playsinline preload="metadata" poster="video/training-poster.jpg" aria-label="فيديو من تمرين أكاديمية بروفيشنال">
+      <source src="video/training.mp4" type="video/mp4">
+    </video>
+  </div>
 </section>
 
 <div class="place"><div class="w"><h2>ملعبنا في <em style="font-style:normal;color:var(--or)">توليب الفرسان</em></h2><p id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</p></div></div>
