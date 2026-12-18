@@ -1,5 +1,5 @@
 /* Service worker بسيط: الشبكة أولاً (عشان أي تعديل يظهر فوراً)، والكاش احتياطي لو النت وقع. */
-var CACHE = "pa-v1";
+var CACHE = "pa-v2";
 var CORE = ["./", "img/logo.jpg", "img/icon-192.png", "img/icon-512.png"];
 
 self.addEventListener("install", function (e) {
