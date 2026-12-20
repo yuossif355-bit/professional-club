@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بروفيشنال أكاديمي | Professional Academy - أكاديمية كرة اليد بالإسماعيلية</title>
 <meta name="description" content="أكاديمية بروفيشنال الإسماعيلية لكرة اليد: الوجهة الأولى للشباب والبنات في محافظة الإسماعيلية. اشتراك شهري 250 ج.م.">
-<meta name="theme-color" content="#5B2A91">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -32,8 +32,8 @@
 </script>
 <style>
 /* layout: match-day poster. jump-shot hero, taped strip, scoreboard, split groups, film strip, season ticket */
-:root{--bg:#ffffff;--card:#F5F0FB;--line:#E3D8F2;--text:#1D1030;--muted:#5E5372;--or:#5B2A91;--or2:#7A3FC0;--ink:#ffffff;--wa:#25d366;
---f:'Alexandria','Cairo',system-ui,Tahoma,sans-serif;--n:'Anton','Alexandria',Impact,sans-serif;color-scheme:light}
+:root{--bg:#0b0b0b;--card:#161616;--line:#2c2c2c;--text:#f5f2ee;--muted:#aaa49c;--or:#ff7a00;--or2:#ffb066;--ink:#120a03;--wa:#25d366;
+--f:'Alexandria','Cairo',system-ui,Tahoma,sans-serif;--n:'Anton','Alexandria',Impact,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 img{max-width:100%}[hidden]{display:none!important}
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .num{font-family:var(--n);font-weight:400;direction:ltr;unicode-bidi:isolate}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;font:800 15px var(--f);cursor:pointer;background:var(--or);color:var(--ink);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:filter .15s,transform .15s}
 .btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.btn.alt{background:#3F1A6B}.btn.wa{background:var(--wa);color:#073b1a}
+.btn.alt{background:var(--text)}.btn.wa{background:var(--wa)}
 :focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 
 nav{position:absolute;inset:0 0 auto;z-index:5}
@@ -55,7 +55,7 @@ nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 nav .btn{min-height:42px;padding:8px 22px;font-size:13px}
 
 .hero{position:relative;padding-block:110px 70px;isolation:isolate}
-.ghost{position:absolute;top:84px;left:50%;transform:translateX(-50%);font:400 clamp(90px,23vw,300px)/1 var(--n);color:transparent;-webkit-text-stroke:1.5px rgba(91,42,145,.22);white-space:nowrap;z-index:-1;direction:ltr}
+.ghost{position:absolute;top:84px;left:50%;transform:translateX(-50%);font:400 clamp(90px,23vw,300px)/1 var(--n);color:transparent;-webkit-text-stroke:1.5px rgba(255,122,0,.28);white-space:nowrap;z-index:-1;direction:ltr}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .w>*{min-width:0}
 .kick{display:inline-block;background:var(--bg);border:1px solid var(--or);color:var(--or2);padding:3px 14px;font-weight:600;font-size:13px}
@@ -84,7 +84,7 @@ h2{font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.35;margin-bottom
 h2 em{font-style:normal;color:var(--or)}
 .sub{color:var(--muted);margin-bottom:30px}
 
-.board{border:2px solid var(--line);background:#ffffff;position:relative}
+.board{border:2px solid var(--line);background:#000;position:relative}
 .days{display:grid;grid-template-columns:repeat(3,1fr)}
 .day{text-align:center;padding:24px 6px;border-inline-start:1px solid var(--line)}
 .day:first-child{border:0}
@@ -110,7 +110,7 @@ h2 em{font-style:normal;color:var(--or)}
 .clip{display:flex;justify-content:center}
 .clip video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border:2px solid var(--line);clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
 
-.place{position:relative;min-height:520px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(255,255,255,.05) 30%,#ffffff 96%),url(img/gallery/photo-8.jpg) center 68%/cover}
+.place{position:relative;min-height:520px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,11,11,.05) 30%,#0b0b0b 96%),url(img/gallery/photo-8.jpg) center 68%/cover}
 .place .w{width:100%;padding-block:40px}
 .place h2{margin:0}.place p{font-weight:600}
 
@@ -123,7 +123,7 @@ form{display:grid;gap:6px}
 label{font-weight:800;font-size:13px;margin-top:10px}
 input,select{width:100%;min-height:54px;padding:12px 16px;background:var(--card);color:var(--text);border:0;border-bottom:3px solid var(--line);font:600 15px var(--f)}
 input:focus,select:focus{border-color:var(--or);outline:none}
-.err{color:#B3261E;font-size:12.5px;min-height:1.4em}
+.err{color:#ff8a7a;font-size:12.5px;min-height:1.4em}
 .ticket{background:var(--or);color:var(--ink);position:relative;transform:rotate(-2deg)}
 .ticket .top{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px dashed var(--ink)}
 .ticket .top img{width:76px;height:76px;border-radius:50%}
@@ -143,8 +143,8 @@ input:focus,select:focus{border-color:var(--or);outline:none}
 .call .cta{justify-content:center;margin-top:16px}
 .call .btn{background:var(--ink);color:var(--text)}
 footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:13px}
-.goal{height:12px;background:repeating-linear-gradient(90deg,var(--or) 0 44px,#D9C6F2 44px 88px)}
-.dock{position:fixed;bottom:0;left:0;right:0;z-index:9;display:none;gap:8px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));direction:rtl}
+.goal{height:12px;background:repeating-linear-gradient(90deg,var(--or) 0 44px,var(--text) 44px 88px)}
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:9;display:none;gap:8px;background:rgba(11,11,11,.95);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));direction:rtl}
 .dock .btn{flex:1;min-height:48px}
 @media(max-width:760px){.hero .w,.book{grid-template-columns:1fr}.shot{width:calc(100% - 26px);margin-top:14px}.dock{display:flex}.arrows{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tape div{animation:none}.btn{transition:none}}
@@ -219,7 +219,7 @@ footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:1
 <div class="place"><div class="w"><h2>ملعبنا في <em style="font-style:normal;color:var(--or)">توليب الفرسان</em></h2><p id="cAddr">محافظة الإسماعيلية - فندق توليب الفرسان</p></div></div>
 
 <section class="s arc" id="book">
-  <svg viewBox="0 0 1000 520" fill="none" aria-hidden="true"><path d="M60 0A380 380 0 0 0 440 380H560A380 380 0 0 0 940 0" stroke="#5B2A91" stroke-width="4"/><path d="M-70 0A510 510 0 0 0 440 510H560A510 510 0 0 0 1070 0" stroke="#5B2A91" stroke-width="4" stroke-dasharray="22 18"/></svg>
+  <svg viewBox="0 0 1000 520" fill="none" aria-hidden="true"><path d="M60 0A380 380 0 0 0 440 380H560A380 380 0 0 0 940 0" stroke="#ff7a00" stroke-width="4"/><path d="M-70 0A510 510 0 0 0 440 510H560A510 510 0 0 0 1070 0" stroke="#ff7a00" stroke-width="4" stroke-dasharray="22 18"/></svg>
   <div class="w">
     <h2>اقطع <em>تذكرتك</em></h2>
     <p class="sub">اكتب بياناتك وشوف كارنيه الحجز بيتملي قدامك.</p>
